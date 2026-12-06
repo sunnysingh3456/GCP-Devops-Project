@@ -48,7 +48,14 @@ pipeline {
 		}
 
 	}
-	 stage('create service') {
+	 stage('Rollout Status') {
+	   steps {
+	    sh '''
+	      kubectl rollout status deployment/flask-app -n dev 
+	      '''
+	      }
+	 }
+	  stage('create service') {
 	   steps {
 	    sh '''
 	      kubectl apply -f k8s/service.yaml
@@ -72,7 +79,7 @@ pipeline {
                     echo "===================="
                     echo "Pods"
                     echo "===================="
-                    kubectl get pods -n ${NAMESPACE}
+                    kubectl get pods -n ${NAMESPACE} -o wide
 
                     echo "===================="
                     echo "Services"

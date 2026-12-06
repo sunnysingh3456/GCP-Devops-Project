@@ -3,4 +3,4 @@ app = Flask(__name__)
 
 @app.route('/')
 def hello_world():
-    return 'hello, Simple Flask Application'
+    return 'Hello, Simple Flask Application Version 2'
